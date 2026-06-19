@@ -1,0 +1,30 @@
+Hoe transactions happen from account A to account B
+
+first an transaction is created with {
+    from - A,
+    to - B,
+    amount - 100,
+    idempotencykey, (so that same transaction do not happen again because if sometime the transaction fails it continuously call the transaction until it gets succeeded , idempotencykey cannot be repeated anytime)
+    status : pending
+}
+
+then Ledger A create{
+    account : A,
+    amount - 100,
+    type - debit
+}
+
+amount gets deducted before getting transferring to others account 
+
+then ledger B create{
+    account - B,
+    amount :100,
+    type : credit 
+}
+
+then after these steps , status in transaction is set to success
+
+if at any step any failure happens ledger of a is again updated to get the amount again that has been deducted , because amount gets deducted before it gets send to others account 
+
+Balance - 
+To fetch bank balance , everytime it first adds up all the amount in ledger that is credited minus all The amount that gets debited 
