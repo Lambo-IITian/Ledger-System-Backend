@@ -1,4 +1,4 @@
-Hoe transactions happen from account A to account B
+How transactions happen from account A to account B
 
 first an transaction is created with {
     from - A,
